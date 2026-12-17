@@ -1,0 +1,31 @@
+ RUN  v5.0.5 /workspace/ai-sep/source/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  15:52:34
+   Duration  6.91s (environment 34%, import 28%, tests 27%, transform 6%, setup 4%)
+✓ 1064 modules transformed.
+✓ built in 1.36s
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.02 s -- in com.aisep.identity.BootstrapIT
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.018 s -- in com.aisep.identity.AuthenticationIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.911 s -- in com.aisep.identity.PasswordResetIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.041 s -- in com.aisep.identity.SessionTimeoutIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.aisep.identity.domain.SessionStateRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.aisep.identity.domain.TotpTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.aisep.identity.domain.PasswordPolicyTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.311 s -- in com.aisep.jobs.infrastructure.JobQueueIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.167 s -- in com.aisep.platform.infrastructure.web.WebFoundationIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.aisep.platform.infrastructure.logging.MaskingJsonLogFormatterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.aisep.platform.infrastructure.crypto.AesGcmCredentialCipherTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.098 s -- in com.aisep.platform.infrastructure.settings.SettingsServiceIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.aisep.platform.infrastructure.storage.FileSystemArtifactStoreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.aisep.platform.api.SecretMaskerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in com.aisep.CodeRulesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.788 s -- in com.aisep.audit.infrastructure.AuditTamperIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.215 s -- in com.aisep.audit.infrastructure.AuditLogIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.076 s -- in com.aisep.ModularityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.710 s -- in com.aisep.StartupConfigurationIT
+[INFO] Tests run: 81, Failures: 0, Errors: 0, Skipped: 0
+ Test Files  3 passed (3)
+      Tests  11 passed (11)

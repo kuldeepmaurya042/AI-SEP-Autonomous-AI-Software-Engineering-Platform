@@ -1,0 +1,92 @@
+[05:45:16 +   0s] Package AI-SEP-0.1.0-SNAPSHOT.tar.gz, 143M, sha256 684b41672b96163e6316dff69387dc130422246d410855f5196e3ce9d6777f9e
+[05:45:21 +   5s] Host app1 (172.30.0.10): Ubuntu 26.04 LTS with systemd degraded
+[05:45:24 +   8s] Host exec1 (172.30.0.20): Ubuntu 26.04 LTS with systemd degraded
+[05:45:46 +  30s] TIME exec-setup: 14s
+[05:46:30 +  74s] TIME app1-packages: 43s
+[05:46:31 +  75s] TIME app1-install: 1s
+[05:46:48 +  92s] TIME app1-start: 16s
+AXE anonymous: setup | violations 0 | rules passed 21 
+AXE anonymous: sign-in | violations 0 | rules passed 21 
+AXE admin: MFA enrolment | violations 0 | rules passed 22 
+AXE admin: home | violations 0 | rules passed 22 
+STEP administrator signed in with MFA
+AXE admin: administration dashboard | violations 0 | rules passed 20 
+AXE admin: users | violations 0 | rules passed 27 
+AXE admin: security | violations 0 | rules passed 25 
+AXE admin: execution | violations 0 | rules passed 25 
+AXE admin: document templates | violations 0 | rules passed 27 
+AXE admin: AI | violations 0 | rules passed 26 
+AXE admin: governance | violations 0 | rules passed 22 
+AXE admin: settings | violations 0 | rules passed 25 
+AXE admin: integrations | violations 0 | rules passed 19 
+AXE admin: audit | violations 0 | rules passed 22 
+AXE admin: about | violations 0 | rules passed 18 
+AXE admin: notifications | violations 0 | rules passed 24 
+AXE admin: user detail | violations 0 | rules passed 24 
+STEP three users created
+AXE owner: home | violations 0 | rules passed 23 
+AXE owner: new project dialog | violations 0 | rules passed 24 
+AXE owner: requirements editor | violations 0 | rules passed 25 
+STEP project created, members added, requirements written
+SECTIONS owner 17 Overview | Requirements | Clarifications | Architecture | Development | Testing | Defects | Security | Documents | Generated documents | Traceability | Approvals | Release | Activity | Members | Settings | Cloud AI
+AXE owner: project Overview | violations 0 | rules passed 25 
+AXE owner: project Requirements | violations 0 | rules passed 23 
+AXE owner: project Clarifications | violations 0 | rules passed 25 
+AXE owner: project Architecture | violations 0 | rules passed 21 
+AXE owner: project Development | violations 0 | rules passed 22 
+AXE owner: project Testing | violations 0 | rules passed 24 
+AXE owner: project Defects | violations 0 | rules passed 25 
+AXE owner: project Security | violations 0 | rules passed 23 
+AXE owner: project Documents | violations 0 | rules passed 21 
+AXE owner: project Generated documents | violations 0 | rules passed 23 
+AXE owner: project Traceability | violations 0 | rules passed 23 
+AXE owner: project Approvals | violations 0 | rules passed 22 
+AXE owner: project Release | violations 0 | rules passed 22 
+AXE owner: project Activity | violations 0 | rules passed 23 
+AXE owner: project Members | violations 0 | rules passed 27 
+AXE owner: project Settings | violations 0 | rules passed 24 
+AXE owner: project Cloud AI | violations 0 | rules passed 21 
+AXE owner: projects | violations 0 | rules passed 22 
+AXE owner: notifications | violations 0 | rules passed 25 
+AXE tester: home | violations 0 | rules passed 23 
+SECTIONS tester 17 Overview | Requirements | Clarifications | Architecture | Development | Testing | Defects | Security | Documents | Generated documents | Traceability | Approvals | Release | Activity | Members | Settings | Cloud AI
+AXE tester: project Overview | violations 0 | rules passed 25 
+AXE tester: project Requirements | violations 0 | rules passed 25 
+AXE tester: project Clarifications | violations 0 | rules passed 25 
+AXE tester: project Architecture | violations 0 | rules passed 21 
+AXE tester: project Development | violations 0 | rules passed 22 
+AXE tester: project Testing | violations 0 | rules passed 24 
+AXE tester: project Defects | violations 0 | rules passed 24 
+AXE tester: project Security | violations 0 | rules passed 23 
+AXE tester: project Documents | violations 0 | rules passed 23 
+AXE tester: project Generated documents | violations 0 | rules passed 23 
+AXE tester: project Traceability | violations 0 | rules passed 22 
+AXE tester: project Approvals | violations 0 | rules passed 22 
+AXE tester: project Release | violations 0 | rules passed 24 
+AXE tester: project Activity | violations 0 | rules passed 23 
+AXE tester: project Members | violations 0 | rules passed 22 
+AXE tester: project Settings | violations 0 | rules passed 24 
+AXE tester: project Cloud AI | violations 0 | rules passed 21 
+AXE viewer: home | violations 0 | rules passed 23 
+SECTIONS viewer 17 Overview | Requirements | Clarifications | Architecture | Development | Testing | Defects | Security | Documents | Generated documents | Traceability | Approvals | Release | Activity | Members | Settings | Cloud AI
+AXE viewer: project Overview | violations 0 | rules passed 25 
+AXE viewer: project Requirements | violations 0 | rules passed 24 
+AXE viewer: project Clarifications | violations 0 | rules passed 25 
+AXE viewer: project Architecture | violations 0 | rules passed 21 
+AXE viewer: project Development | violations 0 | rules passed 22 
+AXE viewer: project Testing | violations 0 | rules passed 24 
+AXE viewer: project Defects | violations 0 | rules passed 25 
+AXE viewer: project Security | violations 0 | rules passed 23 
+AXE viewer: project Documents | violations 0 | rules passed 23 
+AXE viewer: project Generated documents | violations 0 | rules passed 23 
+AXE viewer: project Traceability | violations 0 | rules passed 22 
+AXE viewer: project Approvals | violations 0 | rules passed 22 
+AXE viewer: project Release | violations 0 | rules passed 22 
+AXE viewer: project Activity | violations 0 | rules passed 23 
+AXE viewer: project Members | violations 0 | rules passed 22 
+AXE viewer: project Settings | violations 0 | rules passed 24 
+AXE viewer: project Cloud AI | violations 0 | rules passed 21 
+VIEWER NOTE "Adding documents is not available: Needs the Contributor project role (yours is Viewer)."
+SUMMARY screens 75 with violations 0 | sections owner 17 tester 17 viewer 17
+[05:47:44 + 148s] TIME journeys: 56s
+[05:47:44 + 148s] SUMMARY

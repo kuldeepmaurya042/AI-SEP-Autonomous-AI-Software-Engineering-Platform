@@ -1,0 +1,8 @@
+STEP admin two projects created -> http://localhost:8080/projects
+VERA SEES PROJECTS WEBSHOWeb shopDraftSmoke AdminViewer
+VERA SECTIONS Overview, Requirements, Clarifications, Architecture, Development, Testing, Defects, Security, Documents, Traceability, Approvals, Release, Activity, Members, Settings
+VERA NAME FIELD DISABLED true
+VERA ARCHIVE BUTTONS 0
+VERA GET OTHER PROJECT 404 MEMBERS 404
+VERA PATCH AS VIEWER 403
+STEP admin archived and restored -> http://localhost:8080/projects/01a192d4-2fcc-7979-ba0c-fc7fe9c7b337

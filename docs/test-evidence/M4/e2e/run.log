@@ -1,0 +1,8 @@
+AI BEFORE AI actions are unavailable: Cloud AI opt-in is not approved for this project.
+DISCLOSURE MENTIONS Anthropic,30 days,Risks,Revocation
+STEP user opt-in requested -> http://localhost:8080/projects/01a192ee-165c-7495-9556-fb3375b92a1c/cloud-ai
+STEP admin opt-in approved -> http://localhost:8080/admin/governance
+AI AFTER APPROVAL UNAVAILABLE NOTICE 0
+AI AFTER REVOKE AI actions are unavailable: Cloud AI opt-in is not approved for this project.
+ADMIN DELETE WITHOUT AUTHORIZATION 403
+PROJECT AFTER DELETE 404

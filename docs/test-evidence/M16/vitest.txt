@@ -1,0 +1,10 @@
+> vitest run
+
+
+ RUN  v5.0.5 /workspace/ai-sep/source/frontend
+
+
+ Test Files  20 passed (20)
+      Tests  72 passed (72)
+   Start at  09:47:35
+   Duration  64.69s (tests 51%, import 26%, environment 19%, transform 2%, setup 2%)

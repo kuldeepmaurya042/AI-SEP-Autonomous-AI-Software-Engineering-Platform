@@ -1,0 +1,36 @@
+@startuml
+title <size:24>Jobs</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Component>
+
+System_Boundary("AisepApplication_boundary", "AisepApplication", $tags="") {
+  Container_Boundary("AisepApplication.AisepApplication_boundary", "AisepApplication", $tags="") {
+    Component(AisepApplication.AisepApplication.Sharedkernel, "Shared kernel", $techn="Module", $descr="", $tags="", $link="")
+    Component(AisepApplication.AisepApplication.Audit, "Audit", $techn="Module", $descr="", $tags="", $link="")
+    Component(AisepApplication.AisepApplication.Platform, "Platform", $techn="Module", $descr="", $tags="", $link="")
+    Component(AisepApplication.AisepApplication.Jobs, "Jobs", $techn="Module", $descr="", $tags="", $link="")
+  }
+
+}
+
+Rel(AisepApplication.AisepApplication.Jobs, AisepApplication.AisepApplication.Sharedkernel, "depends on", $techn="", $tags="", $link="")
+Rel(AisepApplication.AisepApplication.Jobs, AisepApplication.AisepApplication.Audit, "uses", $techn="", $tags="", $link="")
+Rel(AisepApplication.AisepApplication.Jobs, AisepApplication.AisepApplication.Platform, "uses", $techn="", $tags="", $link="")
+Rel(AisepApplication.AisepApplication.Audit, AisepApplication.AisepApplication.Sharedkernel, "depends on", $techn="", $tags="", $link="")
+Rel(AisepApplication.AisepApplication.Platform, AisepApplication.AisepApplication.Sharedkernel, "depends on", $techn="", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

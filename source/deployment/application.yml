@@ -1,0 +1,188 @@
+# =====================================================================================================
+# AI-SEP configuration (the single external configuration file; SDD 17.2, D-44)
+#
+# Installed as /etc/ai-sep/application.yml and passed to the application with
+#   --spring.config.location=file:/etc/ai-sep/application.yml
+# Every value shown is the built-in default unless marked REQUIRED; delete a line to keep the default.
+# Values marked "runtime" are only defaults: administrators change them in Administration > Settings,
+# which stores the change in the database and overrides this file without a restart (FR-CFG-002).
+#
+# NO SECRETS IN THIS FILE. Passwords, keys and tokens come from environment variables that systemd
+# loads from /etc/ai-sep/secrets.env (mode 0640, owner root, group aisep):
+#   AISEP_DB_PASSWORD          password of the application database role (aisep_app)       REQUIRED
+#   AISEP_DB_OWNER_PASSWORD    password of the schema owner role used by migrations (aisep_owner) REQUIRED
+#   AISEP_MASTER_KEYS          key ring that encrypts stored credentials, "v1:<base64 32 bytes>" REQUIRED
+#   AISEP_ANTHROPIC_API_KEY    Anthropic API key (cloud AI is off without it)
+#   AISEP_SMTP_PASSWORD        SMTP password, when spring.mail is configured (or store it in Settings > E-mail)
+# =====================================================================================================
+
+server:
+  port: 8443
+  # HTTPS on the application itself. Alternatively terminate TLS at a reverse proxy, set
+  # server.ssl.enabled: false, keep aisep.security.secure-cookies: true and list the proxy below.
+  ssl:
+    enabled: true
+    bundle: aisep-web
+  shutdown: graceful            # finish in-flight requests on stop (systemd waits up to TimeoutStopSec)
+
+spring:
+  ssl:
+    bundle:
+      pem:
+        aisep-web:
+          keystore:
+            certificate: file:/etc/ai-sep/tls/server.crt     # REQUIRED with server.ssl.enabled (PEM, full chain)
+            private-key: file:/etc/ai-sep/tls/server.key     # REQUIRED with server.ssl.enabled (PEM, readable by aisep)
+  datasource:
+    # REQUIRED: PostgreSQL 18 database "aisep". On the same host, sslmode=prefer is enough (the
+    # connection does not leave the machine). For a database on ANOTHER host, turn TLS on in
+    # PostgreSQL and use ?sslmode=verify-full&sslrootcert=/etc/ai-sep/tls/db-ca.crt (SEC-60).
+    url: jdbc:postgresql://localhost:5432/aisep?sslmode=prefer
+    username: aisep_app                                          # password: AISEP_DB_PASSWORD
+  flyway:
+    user: aisep_owner                                            # password: AISEP_DB_OWNER_PASSWORD
+  # Optional SMTP for password reset and e-mail notifications. Leave commented out to keep e-mail off.
+  # runtime: these are the defaults of Administration > Settings > E-mail (SMTP), which also has Test connection.
+  # mail:
+  #   host: smtp.example.com
+  #   port: 587
+  #   username: ai-sep@example.com                               # password: AISEP_SMTP_PASSWORD
+  #   properties:
+  #     mail.smtp.auth: true
+  #     mail.smtp.starttls.enable: true
+  #     mail.smtp.starttls.required: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+aisep:
+  storage:
+    root: /var/lib/ai-sep/storage   # uploads, generated documents, evidence, Git working copies (back it up)
+
+  security:
+    public-base-url: https://ai-sep.example.com:8443   # REQUIRED: the address users open; used in e-mails and links
+    mail-from: ai-sep@example.com   # runtime (Settings > E-mail)
+    secure-cookies: true            # keep true in production; cookies are only sent over HTTPS
+    session-idle: 30m
+    session-absolute: 12h
+    max-failed-logins: 5            # runtime (Settings > Password policy)
+    lock-duration: 15m              # runtime
+    password-min-length: 12         # runtime
+    login-limit-per-ip: 20
+    login-limit-per-account: 10
+    rate-limit-window: 1m
+    reset-token-ttl: 30m
+    bootstrap-token-ttl: 60m        # first-administrator setup token, written to <storage>/bootstrap/token
+    invitation-token-ttl: 72h
+    mfa-issuer: AI-SEP
+    active-scan-minutes: 10         # upper bound of a ZAP active scan (1–120)
+    max-report-megabytes: 50        # largest scanner report accepted
+
+  execution:
+    # The execution host's container engine API over mutual TLS (deployment/execution-host/setup.sh).
+    docker-host: tcp://exec-host.example.com:2376      # REQUIRED
+    tls-verify: true
+    tls-cert-path: /etc/ai-sep/exec-tls                 # REQUIRED: ca.pem, cert.pem, key.pem from the setup script
+    api-version: "1.44"
+    egress-network: aisep-egress
+    egress-proxy-name: aisep-egress-proxy
+    memory: 2GB                     # per sandbox
+    cpus: 2
+    pids: 512
+    tmpfs: 512MB
+    build-timeout: 20m
+    test-timeout: 30m
+    max-log-size: 20MB
+    max-reports-size: 200MB
+    max-report-entries: 5000
+    max-workspace-size: 1GB
+    max-workspace-entries: 100000
+    expiry-margin: 30m
+    reaper-interval: 5m
+
+  ai:
+    base-url: https://api.anthropic.com
+    request-timeout: 10m
+    max-retries: 4
+    backoff-base: 2s
+    backoff-max: 60s
+    requests-per-minute: 50         # match your Anthropic rate limits
+    output-tokens-per-minute: 40000
+    reservation-ttl: 30m
+
+  audit:
+    retention-days: 0               # runtime: 0 keeps audit records online indefinitely (DATA-09; archive with audit-archive.sh)
+
+  organization:
+    legal-owner: ""                 # runtime: organization operating this installation, named in the licence notice (About)
+
+  limits:                           # runtime: concurrent jobs per class and upload sizes
+    agent-sessions: 10
+    builds: 4
+    tests: 4
+    scans: 2
+    parses: 4
+    renders: 2
+    git-operations: 4
+    system-tasks: 2
+    upload-file-mb: 50
+    upload-project-mb: 500
+    upload-ceiling-mb: 1024         # fixed at startup: servlet upload limit; the runtime per-file limit cannot exceed it
+
+  jobs:
+    workers-enabled: true
+    poll-interval: 2s
+    lease-duration: 60s
+    heartbeat-interval: 15s
+    reaper-interval: 15s
+    retry-base-delay: 5s
+    retry-max-delay: 5m
+
+  intake:
+    # clamav-host: clamav.example.com   # optional malware scanning (clamd); without it an administrator must
+    clamav-port: 3310                   # accept unscanned uploads explicitly (runtime: Settings > Malware scanner)
+    clamav-timeout: 60s
+    ocr-min-confidence: 60
+    parse-timeout: 10m
+    parse-memory: 2GB
+    max-fragments: 20000
+
+  scm:
+    feature-branch-prefix: aisep/
+    protected-branches: [main, master, develop, "release/*"]
+    bot-name: AI-SEP
+    bot-email: ai-sep@example.com
+    max-import-files: 100000
+    max-import-size: 2GB
+    max-upload-size: 1GB
+    allow-insecure-http: false
+    git-timeout: 120s
+
+  documents:
+    render-image: render            # name of the registered render image
+    staleness-interval: PT5M
+    max-template-megabytes: 10
+
+  approval:
+    destructive-ttl: 24h
+
+  orchestration:
+    sweep: PT60S
+
+  release:
+    evaluation-interval: PT2M
+
+  notification:
+    retention: P180D
+    purge-cron: "0 17 3 * * *"
+
+management:
+  # /actuator/health/liveness and /actuator/health/readiness for start.sh and monitoring;
+  # /actuator/prometheus for metrics (restrict at the network level).
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+
+logging:
+  level:
+    root: INFO

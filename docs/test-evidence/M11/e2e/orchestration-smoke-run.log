@@ -1,0 +1,15 @@
+STEP signed in
+STEP agents and capabilities
+ANALYST COMPLETED
+IMPORT 201
+STEP project ready
+TASKS T-1ArchitectureworkDesign the ordering flow—FR-001pending | T-2DevelopmentworkBuild orderingT-1FR-001, FR-002pending
+PREFLIGHT Architecture — Available | Development — Available | Testing — Not in scopeOutside the target scope; it will be recorded as not performed. | Security review — Not in scopeOutside the target scope; it will be recorded as not performed. | Documentation — Not in scopeOutside the target scope; it will be recorded as not performed.
+STAGES Architecture: In progress | Development: Pending | Testing: Not performed | Security review: Not performed | Documentation: Not performed
+ARCHITECTURE 1 of 14 artifact types · package 8c934977b75e
+DECIDED Architecture
+DECIDED Development plan
+DECIDED Development completion
+SUMMARY Delivery summaryPerformed: Architecture, DevelopmentNot performed: TESTING: Outside the target scope.; SECURITY_REVIEW: Outside the target scope.; DOCUMENTATION: Outside the target scope.Limited scope: stages were not performed, so the project cannot be marked ready for release (BR-42).Repository head 1c0c02d4e4d5 · pull requests 0 · Defect and security-finding records arrive with the testing, defects and security testing modules; none exist for this project.
+PROJECT STATE DELIVERED_LIMITED_SCOPE
+DONE

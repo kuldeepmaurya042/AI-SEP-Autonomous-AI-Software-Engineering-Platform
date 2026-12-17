@@ -1,0 +1,10 @@
+STEP signed in
+IMPORT 201
+STEP project ready
+CASES TC-0001 v1Add coffee to the cartpositiveautomatedFR-001— | TC-0002 v1Cart totalboundaryautomatedFR-002— | TC-0003 v1Total shown on a phonecompatibilitymanualFR-002—
+MANUAL 11/10/2026, 11:54:24 AMpass · Human-executedSafari on iPhone 16—Total shown correctly
+RUN 11/10/2026, 11:54:24 AMPYTESTTC-0001, TC-00021 pass · 1 fail · 0 blocked · 0 not run
+COVERAGE FR-001Customers can add coffee to the cart.TC-0001 (pass)pass | FR-002The cart shows the total.TC-0002 (fail), TC-0003 (pass)fail | NFR-00195% of cart updates answer within 300 ms.—no cases
+REPORT Computed from 3 stored execution(s) of 3 test case(s); nothing in this report comes from model text.Functional: 1 pass · 1 fail · 0 blocked · 0 not runNon-functional: 1 pass · 0 fail · 0 blocked · 0 not runBy label: 2 automated · 1 human-executed · 0 AI heuristicCases not executed: 0Failing or blockedTC-0002 Cart total: fail — tests.tests.test_cart › test_total[AISEP-TC-0002]: FAIL — AssertionErro
+CASES AFTER TC-0001 v1Add coffee to the cartpositiveautomatedFR-001pass · Automated | TC-0002 v1Cart totalboundaryautomatedFR-002fail · Automated | TC-0003 v1Total shown on a phonecompatibilitymanualFR-002pass · Human-executed
+DONE

@@ -1,0 +1,332 @@
+
+[04:44:56 +   0s] Package AI-SEP-0.1.0-SNAPSHOT.tar.gz, 142M, sha256 ed94f6ec79ad3a3bb1ac04793639da8e1c4efd9de56d86ccf4e2fe1e74f2656d
+
+[04:44:58 +   2s] Host app1 (172.30.0.10): Ubuntu 26.04 LTS with systemd degraded
+
+[04:44:59 +   3s] Host exec1 (172.30.0.20): Ubuntu 26.04 LTS with systemd degraded
+
+[04:45:01 +   5s] Host app2 (172.30.0.11): Ubuntu 26.04 LTS with systemd degraded
+app1# command -v java psql pg_dump docker || echo "clean: no java, postgresql or docker installed"
+clean: no java, postgresql or docker installed
+exec1# command -v java psql pg_dump docker || echo "clean: no java, postgresql or docker installed"
+clean: no java, postgresql or docker installed
+app2# command -v java psql pg_dump docker || echo "clean: no java, postgresql or docker installed"
+clean: no java, postgresql or docker installed
+
+[04:45:01 +   5s] Execution host: setup.sh with the base sandbox image archive
+exec1# cd /root && tar -xzf AI-SEP-0.1.0-SNAPSHOT.tar.gz && apt-get update -q >/dev/null && apt-get install -y -q nftables >/dev/null && echo nftables installed
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 6.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+nftables installed
+exec1# cd /root/AI-SEP && ./deployment/execution-host/setup.sh --app-server 172.30.0.10 --name exec1 --ip 172.30.0.20 --out /root/bundle --load-images /root/base-image.tar
+2026-11-13T04:45:12Z Installing Docker Engine (docker.io)
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+openssl is already the newest version (3.5.5-1ubuntu3.7).
+iproute2 is already the newest version (6.19.0-1ubuntu1.1).
+nftables is already the newest version (1.1.6-1).
+Solving dependencies...
+The following additional packages will be installed:
+  adduser containerd iptables libip4tc2 libip6tc2 libnetfilter-conntrack3
+  libnfnetlink0 runc
+Suggested packages:
+  liblocale-gettext-perl perl cron quota ecryptfs-utils aufs-tools btrfs-progs
+  cgroupfs-mount | cgroup-lite debootstrap docker-buildx docker-compose-v2
+  docker-doc rinse rootlesskit zfs-fuse | zfsutils firewalld kmod
+Recommended packages:
+  git pigz ubuntu-fan xz-utils apparmor
+The following NEW packages will be installed:
+  adduser containerd docker.io iptables libip4tc2 libip6tc2
+  libnetfilter-conntrack3 libnfnetlink0 runc
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 9 newly installed, 0 to remove and 44 not upgraded.
+Need to get 74.2 MB of archives.
+After this operation, 283 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 adduser all 3.153ubuntu1 [194 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 ca-certificates all 20260816ubuntu0.26.04.2 [138 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 libip4tc2 amd64 1.8.11-2ubuntu3 [24.2 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libip6tc2 amd64 1.8.11-2ubuntu3 [24.4 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnfnetlink0 amd64 1.0.2-3build1 [15.1 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnetfilter-conntrack3 amd64 1.1.1-1 [47.5 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 iptables amd64 1.8.11-2ubuntu3 [381 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 runc amd64 1.4.0-0ubuntu1 [9828 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 containerd amd64 2.2.2-0ubuntu1.2 [28.1 MB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 docker.io amd64 29.1.3-0ubuntu4.1 [35.5 MB]
+Preconfiguring packages ...
+Fetched 74.2 MB in 4s (19.7 MB/s)
+Selecting previously unselected package adduser.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10009 files and directories currently installed.)
+Preparing to unpack .../adduser_3.153ubuntu1_all.deb ...
+Unpacking adduser (3.153ubuntu1) ...
+Setting up adduser (3.153ubuntu1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10093 files and directories currently installed.)
+Preparing to unpack .../0-ca-certificates_20260816ubuntu0.26.04.2_all.deb ...
+Unpacking ca-certificates (20260816ubuntu0.26.04.2) over (20260223) ...
+Selecting previously unselected package libip4tc2:amd64.
+Preparing to unpack .../1-libip4tc2_1.8.11-2ubuntu3_amd64.deb ...
+Unpacking libip4tc2:amd64 (1.8.11-2ubuntu3) ...
+Selecting previously unselected package libip6tc2:amd64.
+Preparing to unpack .../2-libip6tc2_1.8.11-2ubuntu3_amd64.deb ...
+Unpacking libip6tc2:amd64 (1.8.11-2ubuntu3) ...
+Selecting previously unselected package libnfnetlink0:amd64.
+Preparing to unpack .../3-libnfnetlink0_1.0.2-3build1_amd64.deb ...
+Unpacking libnfnetlink0:amd64 (1.0.2-3build1) ...
+Selecting previously unselected package libnetfilter-conntrack3:amd64.
+Preparing to unpack .../4-libnetfilter-conntrack3_1.1.1-1_amd64.deb ...
+Unpacking libnetfilter-conntrack3:amd64 (1.1.1-1) ...
+Selecting previously unselected package iptables.
+Preparing to unpack .../5-iptables_1.8.11-2ubuntu3_amd64.deb ...
+Unpacking iptables (1.8.11-2ubuntu3) ...
+Selecting previously unselected package runc.
+Preparing to unpack .../6-runc_1.4.0-0ubuntu1_amd64.deb ...
+Unpacking runc (1.4.0-0ubuntu1) ...
+Selecting previously unselected package containerd.
+Preparing to unpack .../7-containerd_2.2.2-0ubuntu1.2_amd64.deb ...
+Unpacking containerd (2.2.2-0ubuntu1.2) ...
+Selecting previously unselected package docker.io.
+Preparing to unpack .../8-docker.io_29.1.3-0ubuntu4.1_amd64.deb ...
+Unpacking docker.io (29.1.3-0ubuntu4.1) ...
+Setting up libip4tc2:amd64 (1.8.11-2ubuntu3) ...
+Setting up libip6tc2:amd64 (1.8.11-2ubuntu3) ...
+Setting up runc (1.4.0-0ubuntu1) ...
+Setting up ca-certificates (20260816ubuntu0.26.04.2) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL
+6 added, 30 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up libnfnetlink0:amd64 (1.0.2-3build1) ...
+Setting up containerd (2.2.2-0ubuntu1.2) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/usr/lib/systemd/system/containerd.service'.
+Setting up libnetfilter-conntrack3:amd64 (1.1.1-1) ...
+Setting up iptables (1.8.11-2ubuntu3) ...
+update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up docker.io (29.1.3-0ubuntu4.1) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/docker.socket' → '/usr/lib/systemd/system/docker.socket'.
+Processing triggers for libc-bin (2.43-2ubuntu2) ...
+2026-11-13T04:45:25Z Creating the execution-host certificate authority and certificates
+Certificate request self-signature ok
+subject=CN=exec1
+Certificate request self-signature ok
+subject=CN=ai-sep-application
+2026-11-13T04:45:25Z Server certificate for: exec1 / 172.30.0.20
+Created symlink '/etc/systemd/system/multi-user.target.wants/aisep-exec-firewall.service' → '/etc/systemd/system/aisep-exec-firewall.service'.
+2026-11-13T04:45:27Z Firewall: port 2376 accepted only from 172.30.0.10
+2026-11-13T04:45:27Z Loading sandbox images from /root/base-image.tar
+Loaded image: aisep/base:noble
+Docker Engine 29.1.3 (API 1.52)
+2026-11-13T04:45:28Z Execution host ready on tcp://exec1:2376
+Client bundle: /root/bundle/aisep-exec-client.tar.gz (contains a private key: transfer it securely, then delete it here)
+On the application server:
+  sudo tar -C /etc/ai-sep/exec-tls -xzf aisep-exec-client.tar.gz
+  sudo chown root:aisep /etc/ai-sep/exec-tls/*.pem && sudo chmod 0640 /etc/ai-sep/exec-tls/*.pem
+  set aisep.execution.docker-host: tcp://exec1:2376 in /etc/ai-sep/application.yml and restart AI-SEP.
+
+[04:45:28 +  32s] TIME exec-setup: 16s
+exec1# nft list table inet aisep_exec; ss -ltn | grep 2376; ls -l /root/bundle
+table inet aisep_exec {
+	chain input {
+		type filter hook input priority filter - 10; policy accept;
+		tcp dport 2376 iif "lo" accept
+		tcp dport 2376 ip saddr 172.30.0.10 accept
+		tcp dport 2376 drop
+	}
+}
+LISTEN 0      4096         0.0.0.0:2376       0.0.0.0:*   
+total 4
+-rw------- 1 root root 1052 Nov 13 04:45 aisep-exec-client.tar.gz
+
+[04:45:28 +  32s] Application server app1: packages, install.sh, database, configuration, start
+app1# apt-get update -q >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -q openjdk-25-jre-headless postgresql-18 postgresql-client-18 rsync curl openssl >/dev/null && java -version 2>&1 | head -1 && psql --version
+openjdk version "25.0.5.0.3" 2026-10-24
+psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+
+[04:46:12 +  76s] TIME app1-packages: 43s
+app1# cd /root && sha256sum -c AI-SEP-0.1.0-SNAPSHOT.tar.gz.sha256 && tar -xzf AI-SEP-0.1.0-SNAPSHOT.tar.gz && cd AI-SEP && ./deployment/install.sh
+AI-SEP-0.1.0-SNAPSHOT.tar.gz: OK
+2026-11-13T04:46:13Z Installing AI-SEP 0.1.0-SNAPSHOT
+2026-11-13T04:46:13Z Created system user aisep
+2026-11-13T04:46:14Z Wrote /etc/ai-sep/application.yml (edit the REQUIRED values)
+2026-11-13T04:46:14Z Wrote /etc/ai-sep/secrets.env with new random database passwords and master key
+2026-11-13T04:46:14Z Installed and enabled ai-sep.service
+2026-11-13T04:46:14Z Enabled the daily backup timer ai-sep-backup.timer (02:15 host time; change with systemctl edit ai-sep-backup.timer)
+
+AI-SEP 0.1.0-SNAPSHOT is installed but not started. Next steps (Installation Guide, section 4):
+  1. Create the database roles on the PostgreSQL 18 server with the generated passwords:
+       sudo /opt/ai-sep/deployment/postgres/create-roles.sh            (PostgreSQL on this host)
+     or run deployment/postgres/create-roles.sql there with the two passwords from /etc/ai-sep/secrets.env.
+  2. Edit /etc/ai-sep/application.yml: database URL, public-base-url, execution host, TLS files.
+  3. Put the HTTPS certificate and key in /etc/ai-sep/tls/ and the execution-host client
+     certificates (ca.pem, cert.pem, key.pem) in /etc/ai-sep/exec-tls/ (readable by group aisep).
+  4. Optionally add AISEP_ANTHROPIC_API_KEY to /etc/ai-sep/secrets.env.
+  5. Start:  sudo /opt/ai-sep/deployment/start.sh
+  6. Create the first administrator at <public-base-url>/setup with the token in
+       /var/lib/ai-sep/storage/bootstrap/token
+
+[04:46:14 +  78s] TIME app1-install: 2s
+app1# systemctl is-active postgresql; /opt/ai-sep/deployment/postgres/create-roles.sh
+active
+2026-11-13T04:46:14Z Created database aisep with roles aisep_owner and aisep_app
+app1# ls -l /etc/ai-sep /opt/ai-sep; stat -c '%U:%G %a %n' /etc/ai-sep/secrets.env /var/lib/ai-sep/storage
+/etc/ai-sep:
+total 20
+-rw-r----- 1 root aisep 6268 Nov 13 04:46 application.yml
+drwxr-x--- 2 root aisep 4096 Nov 13 04:46 exec-tls
+-rw-r----- 1 root aisep 1134 Nov 13 04:46 secrets.env
+drwxr-x--- 2 root aisep 4096 Nov 13 04:46 tls
+
+/opt/ai-sep:
+total 162264
+drwxr-xr-x 2 root root      4096 Nov 13 04:46 LICENSES
+-rw-r--r-- 1 root root      2324 Nov 13 04:46 README.md
+-rw-r--r-- 1 root root        15 Nov 13 04:46 VERSION
+-rw-r--r-- 1 root root 166139135 Nov 13 04:46 ai-sep.jar
+drwxr-xr-x 5 root root      4096 Nov 13 04:46 deployment
+root:aisep 640 /etc/ai-sep/secrets.env
+aisep:aisep 750 /var/lib/ai-sep/storage
+app1# openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 365 -subj /CN=app1 -addext subjectAltName=DNS:app1,IP:172.30.0.10 -keyout /etc/ai-sep/tls/server.key -out /etc/ai-sep/tls/server.crt 2>/dev/null && chown root:aisep /etc/ai-sep/tls/* && chmod 0640 /etc/ai-sep/tls/*
+app1# tar -C /etc/ai-sep/exec-tls -xzf /root/aisep-exec-client.tar.gz && chown root:aisep /etc/ai-sep/exec-tls/*.pem && chmod 0640 /etc/ai-sep/exec-tls/*.pem && rm /root/aisep-exec-client.tar.gz
+app1# sed -i -e 's#https://ai-sep.example.com:8443#https://app1:8443#' -e 's#tcp://exec-host.example.com:2376#tcp://exec1:2376#' -e 's#ai-sep@example.com#ai-sep@drill.example#g' /etc/ai-sep/application.yml && grep -nE 'public-base-url|docker-host|url: jdbc' /etc/ai-sep/application.yml
+35:    url: jdbc:postgresql://localhost:5432/aisep?sslmode=prefer   # REQUIRED: PostgreSQL 18 database "aisep"
+56:    public-base-url: https://app1:8443   # REQUIRED: the address users open; used in e-mails and links
+76:    docker-host: tcp://exec1:2376      # REQUIRED
+app1# /opt/ai-sep/deployment/start.sh
+2026-11-13T04:46:15Z Starting ai-sep.service (version 0.1.0-SNAPSHOT)
+2026-11-13T04:46:27Z AI-SEP is ready: https://127.0.0.1:8443/actuator/health/readiness
+2026-11-13T04:46:27Z No administrator yet: open <public-base-url>/setup with the token in /var/lib/ai-sep/storage/bootstrap/token
+
+[04:46:27 +  91s] TIME app1-start: 12s
+app1# systemctl status ai-sep --no-pager | head -5; systemd-analyze security ai-sep 2>/dev/null | tail -1 || true
+● ai-sep.service - AI-SEP AI Software Engineering Platform
+     Loaded: loaded (/etc/systemd/system/ai-sep.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-11-13 04:46:15 UTC; 12s ago
+ Invocation: d71eb2a59d264827b05d18711ca3548f
+       Docs: file:/opt/ai-sep/README.md
+→ Overall exposure level for ai-sep.service: 3.4 OK :-)
+
+[04:46:28 +  92s] Seeding data over HTTPS: administrator with MFA, image, two projects with 400 MB of uploaded files
+SEED administrator created with two-step verification over HTTPS
+SEED execution host {"available":true,"registeredImages":1,"egressProxyRegistered":false,"allowlist":[]}
+SEED projects COFFEE (5 files), TEAHOU (5 files)
+DONE seed
+
+[04:46:58 + 122s] TIME seed: 30s
+app1# du -sh /var/lib/ai-sep/storage; runuser -u postgres -- psql -d aisep -Atc 'select count(*) from audit_log'
+401M	/var/lib/ai-sep/storage
+39
+
+[04:46:58 + 122s] Backup on app1 while AI-SEP runs: the daily timer's unit, started now instead of waiting for 02:15
+app1# systemctl is-enabled ai-sep-backup.timer && systemctl list-timers ai-sep-backup.timer --no-pager | head -2
+enabled
+NEXT                        LEFT LAST PASSED UNIT                ACTIVATES
+Sat 2026-11-14 02:15:55 UTC  21h -         - ai-sep-backup.timer ai-sep-backup.service
+app1# systemctl start ai-sep-backup.service && journalctl -u ai-sep-backup.service --no-pager -o cat | grep -E "Dumping|Copying|Backup complete"
+2026-11-13T04:46:58Z Dumping database aisep on localhost:5432
+2026-11-13T04:46:58Z Copying storage /var/lib/ai-sep/storage
+2026-11-13T04:47:00Z Backup complete: /var/backups/ai-sep/ai-sep-20261113T044658Z (401M, 16 storage files, 2s)
+
+[04:47:00 + 124s] TIME backup: 2s
+app1# cat /var/backups/ai-sep/ai-sep-20261113T044658Z/MANIFEST; du -sh /var/backups/ai-sep/ai-sep-20261113T044658Z; stat -c '%a %n' /var/backups/ai-sep/ai-sep-20261113T044658Z /var/backups/ai-sep/ai-sep-20261113T044658Z/config/secrets.env
+format=ai-sep-backup/1
+application_version=0.1.0-SNAPSHOT
+host=app1
+database=aisep
+database_server_version=18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+pg_dump_version=pg_dump (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+database_dumped_at=2026-11-13T04:46:58Z
+storage_copied_at=2026-11-13T04:46:58Z
+storage_files=16
+storage_bytes=419475446
+secrets_included=true
+401M	/var/backups/ai-sep/ai-sep-20261113T044658Z
+700 /var/backups/ai-sep/ai-sep-20261113T044658Z
+600 /var/backups/ai-sep/ai-sep-20261113T044658Z/config/secrets.env
+
+[04:47:00 + 124s] Disaster: app1 is lost. The backup is copied to the replacement host app2.
+
+[04:47:12 + 136s] Restore on clean host app2
+app2# apt-get update -q >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -q openjdk-25-jre-headless postgresql-18 postgresql-client-18 rsync curl openssl >/dev/null && echo packages installed
+packages installed
+
+[04:47:55 + 179s] TIME app2-packages: 43s
+app2# cd /root && sha256sum -c AI-SEP-0.1.0-SNAPSHOT.tar.gz.sha256 && tar -xzf AI-SEP-0.1.0-SNAPSHOT.tar.gz && cd AI-SEP && ./deployment/install.sh >/dev/null && echo installed
+AI-SEP-0.1.0-SNAPSHOT.tar.gz: OK
+installed
+
+[04:47:57 + 181s] TIME app2-install: 2s
+app2# install -m 0640 -o root -g aisep /var/backups/ai-sep-incoming/ai-sep-20261113T044658Z/config/secrets.env /etc/ai-sep/secrets.env && /opt/ai-sep/deployment/postgres/create-roles.sh
+2026-11-13T04:47:57Z Created database aisep with roles aisep_owner and aisep_app
+
+[04:47:57 + 181s] Execution host: admit the replacement application server (setup.sh --app-server <new IP>)
+exec1# cd /root/AI-SEP && ./deployment/execution-host/setup.sh --app-server 172.30.0.11 --name exec1 --ip 172.30.0.20 --out /root/bundle >/dev/null && nft list table inet aisep_exec | grep saddr
+		tcp dport 2376 ip saddr 172.30.0.11 accept
+app2# /opt/ai-sep/deployment/restore.sh /var/backups/ai-sep-incoming/ai-sep-20261113T044658Z --with-config --yes
+2026-11-13T04:47:59Z Verifying checksums of /var/backups/ai-sep-incoming/ai-sep-20261113T044658Z
+2026-11-13T04:48:00Z Backup of 0.1.0-SNAPSHOT taken 2026-11-13T04:46:58Z on app1
+2026-11-13T04:48:00Z Restoring configuration into /etc/ai-sep
+2026-11-13T04:48:00Z Restoring database aisep on localhost:5432
+2026-11-13T04:48:00Z Restoring storage into /var/lib/ai-sep/storage
+2026-11-13T04:48:01Z Restore of data finished in 2s
+2026-11-13T04:48:01Z Starting ai-sep.service (version 0.1.0-SNAPSHOT)
+2026-11-13T04:48:14Z AI-SEP is ready: https://127.0.0.1:8443/actuator/health/readiness
+2026-11-13T04:48:14Z Restore complete in 15s
+
+[04:48:14 + 198s] TIME app2-restore: 15s
+
+[04:48:14 + 198s] TIME restore-total (packages to ready): 62s
+
+[04:48:14 + 198s] Verifying the restored system over HTTPS
+VERIFY signed in with the original password and TOTP secret
+VERIFY COFFEE: present, 5 file(s) identical (SHA-256)
+VERIFY TEAHOU: present, 5 file(s) identical (SHA-256)
+VERIFY audit chain intact (40 records)
+VERIFY execution host {"available":true,"registeredImages":1,"egressProxyRegistered":false,"allowlist":[]}
+DONE verify
+
+[04:48:21 + 205s] TIME verify: 7s
+
+[04:48:21 + 205s] Negative checks
+app2# /opt/ai-sep/deployment/install.sh 2>&1 | tail -1 || true
+ERROR: AI-SEP is already installed in /opt/ai-sep; use --upgrade
+app2# cp -r /var/backups/ai-sep-incoming/ai-sep-20261113T044658Z /root/damaged && echo x >> /root/damaged/db.dump && /opt/ai-sep/deployment/restore.sh /root/damaged --yes 2>&1 | tail -2 || true; systemctl is-active ai-sep
+sha256sum: WARNING: 1 computed checksum did NOT match
+ERROR: checksum verification failed: the backup is damaged
+active
+exec1# timeout 5 bash -c '</dev/tcp/172.30.0.20/2376' && echo port-open-from-exec1-loopback-path || true
+port-open-from-exec1-loopback-path
+app1# timeout 5 curl -s --cacert /etc/ai-sep/exec-tls/ca.pem --cert /etc/ai-sep/exec-tls/cert.pem --key /etc/ai-sep/exec-tls/key.pem https://exec1:2376/version >/dev/null && echo 'app1 still admitted (UNEXPECTED)' || echo 'app1 refused by the execution-host firewall after the move'
+app1 refused by the execution-host firewall after the move
+
+[04:48:31 + 215s] SUMMARY
+  exec-setup           16s
+  app1-packages        43s
+  app1-install          2s
+  app1-start           12s
+  seed                 30s
+  backup                2s
+  app2-packages        43s
+  app2-install          2s
+  app2-restore         15s
+  restore-total        62s
+  verify                7s
+
+[04:48:31 + 215s] DRILL PASSED

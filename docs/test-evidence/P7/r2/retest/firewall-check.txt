@@ -1,0 +1,3 @@
+/api/v1/projects;x=1 400 "code":"REQUEST_REJECTED" hsts=1
+/api/v1/projects//x 400 "code":"REQUEST_REJECTED" hsts=1
+/x%0d%0a 400 "code":"REQUEST_REJECTED" hsts=1

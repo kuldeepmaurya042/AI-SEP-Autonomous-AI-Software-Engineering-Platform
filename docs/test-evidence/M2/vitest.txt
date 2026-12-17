@@ -1,0 +1,7 @@
+ RUN  v5.0.5 /workspace/ai-sep/source/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  16:45:20
+   Duration  11.66s (tests 46%, import 24%, environment 23%, transform 4%, setup 3%)

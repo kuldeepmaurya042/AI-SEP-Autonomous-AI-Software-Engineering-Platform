@@ -1,0 +1,13 @@
+STEP admin signed in
+INDICATORS 12 Users | Projects | Jobs | Agent sessions | AI usage this month | Opt-in requests | Pending approvals | Execution host | Security events (24 h) | Uploads (30 days) | Artifact storage | Notifications (24 h)
+AXE admin dashboard violations 0 passed rules 20 []
+STEP user signed in
+PANELS 10 My projects | Awaiting my answer | Awaiting my decision | My jobs | Execution progress | Test results | Open defects | Security findings | Release readiness | My AI usage
+AXE user dashboard violations 0 passed rules 23 []
+LIVE BELL UPDATE AFTER 86 ms
+AXE notification centre violations 0 passed rules 24 []
+STEP notification read
+SMTP NOTE 1
+AXE notifications page violations 0 passed rules 25 []
+USER GET /dashboard/admin 403
+DONE

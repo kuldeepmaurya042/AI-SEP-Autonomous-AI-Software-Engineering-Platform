@@ -1,0 +1,5 @@
+STATUS Execution host reachable · 0 image(s) registered · egress proxy not registered
+IMAGES egress-proxy PROXYaisep/egress-proxy:1sha256:ffc101fa67bd…Deactivate | shell BUILDaisep/base:noblesha256:98c856475312…Deactivate
+UNKNOWN IMAGE The execution host has no image aisep/ghost:9.
+INVALID HOST Not a host name: not a host
+ALLOWLIST .npmjs.org,repo.maven.apache.org

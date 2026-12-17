@@ -1,0 +1,22 @@
+STEP signed in -> http://localhost:8080/
+PRICE 201
+DOCUMENT 201 1
+OPT-IN 201 200
+SESSION COMPLETED 5
+TOOL CALLS [["read_requirements","ALLOWED",false,"<untrusted_data source=\"requirements-module\" ref=\"documents from 0\" scope=\"REQ_DOCS\">\n{\"pa"],["submit_extracted_requirements","ALLOWED",false,"Saved 3 requirement(s): FR-001, FR-002, FR-003."],["submit_questionnaire","ALLOWED",true,"Not saved: Account for every gap category and lens; missing: BACKUP_RECOVERY."],["submit_questionnaire","ALLOWED",false,"Questionnaire saved: 2 question(s), 0 linked as duplicates of existing questions: Q-001, Q"],["submit_registers","ALLOWED",false,"Saved register entries: R-001, C-001."]]
+REQUIREMENTS FR-001v1Customers can order ahead in the app.Acceptance: An order placed in the app is queued at the shopMUSTProposedDocument v1, OrderingProposed by the AnalystHistoryEdit | FR-002v1Customers can pay by card.MUSTProposedDocument v1, OrderingProposed by the AnalystHistoryEdit | FR-003v1Every tenth coffee is free.SHOULDProposedDocument v1, LoyaltyProposed by the AnalystHistoryEdit
+STATE CLARIFICATION
+HISTORY v2Proposed · SHOULDEvery tenth coffee bought in the app is free.Only app purchases count11/5/2026, 9:35:27 AM | v1Proposed · SHOULDEvery tenth coffee is free.Extracted by the Requirements Analyst11/5/2026, 9:35:26 AM
+BLOCKED 1 mandatory question(s) are still open.
+OPEN 1 mandatory question(s) open
+REGISTER Assumptions A-001Assumption for Q-002 (Does the loyalty count reset each year?): Assume the count never resetsAnswer
+REGISTER Constraints C-001Must run in the existing shop networkAnalyst
+REGISTER Risks R-001Card provider outage stops app ordersAnalyst
+STATE BASELINE_PENDING
+STATE BASELINED
+EXPORT COFFEE-baseline-1.xlsx 5471 bytes, zip magic PK
+MARKDOWN # Requirement baseline 1 — COFFEE / ## Requirements / | Key | Type | Priority | Status | Requirement | Acceptance criteria | Sources | Version | / | --- | --- | --- | --- | --- | --- | --- | --- | / | FR-001 | FUNCTIONAL | MUST | PROPOSED | Customers can order ahead in the app. | An order placed in the app is queued at the shop | document 01a1a9e2-03ef-7236-b1ab-4a7e31f925d7 v1 Ordering | v1 | / | FR-002 | FUNCTIONAL | MUST | PROPOSED | Customers can pay by card. |  | document 01a1a9e2-03ef-7236-b1ab-4a7e31f925d7 v1 Ordering | v1 | / | FR-003 | FUNCTIONAL | SHOULD | PROPOSED | Every tenth coffee bought in the app is free. |  | document 01a1a9e2-03ef-7236-b1ab-4a7e31f925d7 v1 Loyalty | v2 | / ## Traceability matrix (skeleton)
+CR CHECKPOINT REQUIREMENT_BASELINE
+CR DECISION 200
+BASELINES Baseline 2Approved4From CR-001: Gift cards11/5/2026, 9:35:33 AMOpen | Baseline 1Superseded3Release 1 scope11/5/2026, 9:35:29 AMOpen
+CHANGE REQUESTS CR-001Gift cardsApproved1 → 2

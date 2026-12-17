@@ -1,0 +1,9 @@
+SCANNER No malware scanner is configured (aisep.intake.clamav-host). Uploads are refused until you accept unscanned files.
+STEP admin scanner acknowledged, parse image registered -> http://localhost:8080/admin/execution
+ROW requirements.pdfv113.1 KBNot scannedParsed10/31/2026, 11:43:58 PMNew version
+OCR OCR confidence 95% | refs page 1,page 2,page 3
+DOWNLOAD 200 attachment; filename="requirements.pdf"; filename*=UTF-8''requirements.pdf nosniff=nosniff sha256 matches=true
+PREVIEW h1=1 script=0
+RENAMED The file content does not match the .pdf extension.
+TABLE requirements.pdfv113.1 KBNot scannedParsed10/31/2026, 11:43:58 PMNew version | Scope.mdv166 BTyped textParsed10/31/2026, 11:44:05 PMNew version
+UNKNOWN DOCUMENT 404

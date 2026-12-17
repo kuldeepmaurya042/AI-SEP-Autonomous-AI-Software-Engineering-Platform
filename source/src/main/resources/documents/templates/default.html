@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title th:text="${doc.fields.documentNumber + ' ' + doc.fields.title}">Document</title>
+<style>
+body { font-family: "Liberation Sans", Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 1.8rem; border-bottom: 2px solid #1a1a1a; padding-bottom: .3rem; }
+h2 { font-size: 1.3rem; margin-top: 2rem; border-bottom: 1px solid #ccc; }
+h3 { font-size: 1.05rem; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; font-size: .9rem; }
+th, td { border: 1px solid #999; padding: .3rem .5rem; text-align: left; vertical-align: top; white-space: pre-wrap; }
+th { background: #eee; }
+caption { caption-side: top; text-align: left; font-style: italic; padding-bottom: .2rem; }
+pre { background: #f5f5f5; padding: .6rem; overflow-x: auto; font-size: .85rem; }
+.gap { border-left: 4px solid #c00000; background: #fff4f4; padding: .4rem .7rem; }
+.note { font-size: .8rem; font-style: italic; color: #555; }
+figure img { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1 th:text="${doc.fields.title}">Title</h1>
+<table>
+  <tr><th>Document number</th><td th:text="${doc.fields.documentNumber}"></td></tr>
+  <tr><th>Version</th><td th:text="${doc.fields.version}"></td></tr>
+  <tr><th>Status</th><td th:text="${doc.fields.status}"></td></tr>
+  <tr><th>Owner role</th><td th:text="${doc.fields.ownerRole}"></td></tr>
+  <tr><th>Date</th><td th:text="${doc.fields.date}"></td></tr>
+  <tr><th>Project</th><td th:text="${doc.fields.projectName + ' (' + doc.fields.projectKey + ')'}"></td></tr>
+  <tr><th>Requirement baseline</th><td th:text="${doc.fields.baseline}"></td></tr>
+  <tr><th>Commit</th><td th:text="${doc.fields.commit}"></td></tr>
+</table>
+<h2>Revision history</h2>
+<table>
+  <tr><th>Version</th><th>Date</th><th>Status</th><th>Change</th></tr>
+  <tr th:each="r : ${doc.revisions}"><td th:text="${r.version}"></td><td th:text="${r.date}"></td><td th:text="${r.status}"></td><td th:text="${r.note}"></td></tr>
+</table>
+<h2>Contents</h2>
+<ul><li th:each="s : ${doc.sections}"><a th:href="${'#s-' + sStat.index}" th:text="${s.heading}"></a></li></ul>
+<section th:each="s : ${doc.sections}" th:id="${'s-' + sStat.index}">
+  <h2 th:text="${s.heading}">Section</h2>
+  <th:block th:each="b : ${s.blocks}" th:switch="${b.kind}">
+    <p th:case="'NORMAL'" th:text="${b.text}"></p>
+    <h3 th:case="'HEADING'" th:text="${b.text}"></h3>
+    <ul th:case="'BULLET'"><li th:text="${b.text}"></li></ul>
+    <pre th:case="'CODE'" th:text="${b.text}"></pre>
+    <table th:case="'TABLE'">
+      <caption th:text="${'Table ' + b.number + ': ' + b.title}"></caption>
+      <tr><th th:each="c : ${b.columns}" th:text="${c}"></th></tr>
+      <tr th:each="row : ${b.rows}"><td th:each="c : ${row}" th:text="${c}"></td></tr>
+    </table>
+    <figure th:case="'FIGURE'">
+      <img th:src="${b.file + '.svg'}" th:alt="${b.title}">
+      <figcaption th:text="${'Figure ' + b.number + ': ' + b.title}"></figcaption>
+      <details><summary th:text="${b.format + ' source'}"></summary><pre th:text="${b.source}"></pre></details>
+    </figure>
+    <p th:case="'UNAVAILABLE'" class="gap"><strong>Evidence not available —</strong> <span th:text="${b.reason + ' (' + b.title + ')'}"></span></p>
+    <div th:case="'PROSE'">
+      <th:block th:each="p : ${b.paragraphs}">
+        <h3 th:if="${p.kind == 'HEADING'}" th:text="${p.text}"></h3>
+        <pre th:if="${p.kind == 'CODE'}" th:text="${p.text}"></pre>
+        <p th:if="${p.kind == 'NORMAL' or p.kind == 'BULLET'}" th:text="${p.text}"></p>
+      </th:block>
+      <p class="note" th:text="${b.note}"></p>
+    </div>
+  </th:block>
+</section>
+<h2>References</h2>
+<ul><li th:each="r : ${doc.references}" th:text="${'[' + r.id + '] ' + r.title + ' — dataset ' + r.dataset + ', version ' + r.version}"></li></ul>
+</body>
+</html>

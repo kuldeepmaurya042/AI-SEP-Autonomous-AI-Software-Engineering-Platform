@@ -1,0 +1,10 @@
+STATUS Provider anthropic configured (127.0.0.1). Limits: 50 requests and 40000 output tokens per minute; 4 retries.
+UNKNOWN The provider does not know this model.
+CHECK Vendor Model 9: context 300000 tokens, output up to 32000 tokens. Confirmed by the provider's Models API.
+MODELS vendor-model-9Vendor Model 93000003200011/2/2026Check again
+PRICES vendor-model-911/2/2026, 8:53:44 AM3 USD15 USD3.75 USD0.3 USD
+VERSIONS v2 (active)vendor-model-960 steps · 8000 tokens · 600 s10Assign the approved model | v1—60 steps · 16000 tokens · 600 s10Seeded version 1Activate
+AGENTS Architectv2vendor-model-9Versions | Developerv1No modelVersions | Documentationv1No modelVersions | Orchestratorv1No modelVersions | Requirements Analystv1No modelVersions | Security Testerv1No modelVersions | Testerv1No modelVersions
+BUDGETS User: Smoke Admin (admin)25 USD0.0000 USD 0%0.0000 USD80%Remove
+USAGE No AI usage in this period.
+EXPORT 200 text/csv;charset=UTF-8 occurred_at,user_id,project_id,job_id,agent,model,input_tokens,output_tokens,cache_write_tokens,cache_read_tokens,cost,currency,outcome,provider_request_id

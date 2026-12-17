@@ -1,0 +1,54 @@
+[Unit]
+Description=AI-SEP AI Software Engineering Platform
+Documentation=file:/opt/ai-sep/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aisep
+Group=aisep
+WorkingDirectory=/var/lib/ai-sep
+EnvironmentFile=/etc/ai-sep/secrets.env
+Environment=JAVA_TOOL_OPTIONS=
+Environment=JAVA_OPTS=-XX:MaxRAMPercentage=60 -XX:+ExitOnOutOfMemoryError
+ExecStart=/bin/sh -c 'exec /usr/bin/java $JAVA_OPTS -jar /opt/ai-sep/ai-sep.jar --spring.config.location=file:/etc/ai-sep/application.yml'
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+TimeoutStopSec=60
+# Hardening (SDD 17.1)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+ProtectKernelLogs=true
+ProtectProc=invisible
+RemoveIPC=true
+# System calls: the JVM needs only the @system-service set (Phase 7, D-249). No W^X
+# (MemoryDenyWriteExecute) because the JIT compiler writes executable code.
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/ai-sep
+ReadOnlyPaths=/etc/ai-sep /opt/ai-sep
+UMask=0027
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

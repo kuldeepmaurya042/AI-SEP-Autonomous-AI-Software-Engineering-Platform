@@ -1,0 +1,13 @@
+2026-11-18T06:03:50.944Z provider down (529) for 600 s
+2026-11-18T06:03:51.990Z session bd45e6 RUNNING/RUNNING  1s
+2026-11-18T06:03:52.029Z session d66c15 RUNNING/RUNNING  1s
+2026-11-18T06:03:52.066Z session 944142 RUNNING/RUNNING  1s
+2026-11-18T06:03:52.098Z session d5e5f6 RUNNING/RUNNING  1s
+2026-11-18T06:03:52.117Z session 78114f RUNNING/RUNNING  1s
+2026-11-18T06:04:17.802Z session bd45e6 PAUSED_PROVIDER/PAUSED_BLOCKED The AI provider is unavailable (OVERLOADED) after retries with backoff. Resume the session when the provider is back. 27s
+2026-11-18T06:04:17.836Z session d66c15 PAUSED_PROVIDER/PAUSED_BLOCKED The AI provider is unavailable (OVERLOADED) after retries with backoff. Resume the session when the provider is back. 27s
+2026-11-18T06:04:17.869Z session 944142 PAUSED_PROVIDER/PAUSED_BLOCKED The AI provider is unavailable (OVERLOADED) after retries with backoff. Resume the session when the provider is back. 27s
+2026-11-18T06:04:17.903Z session d5e5f6 PAUSED_PROVIDER/PAUSED_BLOCKED The AI provider is unavailable (OVERLOADED) after retries with backoff. Resume the session when the provider is back. 27s
+2026-11-18T06:04:17.928Z session 78114f PAUSED_PROVIDER/PAUSED_BLOCKED The AI provider is unavailable (OVERLOADED) after retries with backoff. Resume the session when the provider is back. 27s
+2026-11-18T06:13:53.511Z provider back; resuming paused jobs
+2026-11-18T06:13:55.018Z OUTAGE result {"duringOutage":["PAUSED_PROVIDER/PAUSED_BLOCKED","PAUSED_PROVIDER/PAUSED_BLOCKED","PAUSED_PROVIDER/PAUSED_BLOCKED","PAUSED_PROVIDER/PAUSED_BLOCKED","PAUSED_PROVIDER/PAUSED_BLOCKED"],"retryEvents":20,"afterResume":["COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED"]}

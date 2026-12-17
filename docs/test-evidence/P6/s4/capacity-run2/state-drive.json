@@ -1,0 +1,16 @@
+{
+ "durationS": 3600,
+ "peakSessions": 10,
+ "peakBuilds": 4,
+ "finished": {
+  "sessions": {
+   "COMPLETED": 850
+  },
+  "builds": {
+   "SUCCEEDED": 296
+  },
+  "failures": []
+ },
+ "minSessionsAfterWarmup": 10,
+ "minBuildsAfterWarmup": 4
+}

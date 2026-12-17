@@ -1,0 +1,9 @@
+STEP signed in
+STEP project ready
+STEP execution completed
+READINESS 7 of 15 criteria met
+STEP evidence recorded
+DEPLOY RUN DEPLOY EXITED exit 0
+CRITERIA REL-01 Approved requirement baseline existsMetBaseline 1 is  | REL-02 Approved architecture existsMet14 artifact(s), stage  | REL-03 All mandatory implementation tasks completeMetAll 2 i | REL-04 Application builds successfully on the release commit | REL-05 Required automated tests executed on the release comm | REL-06 Mandatory functional tests passedMetAll 1 functional  | REL-07 Approved non-functional targets metMetThe baseline ha | REL-08 Security assessment completeMetEvery tool of scope v1 | REL-09 No unresolved release-blocking vulnerabilitiesMetNo o | REL-10 Defects resolved or formally acceptedMetNo open defec | REL-11 Required documents generatedMetAll 10 required docume | REL-12 Requirement traceability complete or deviations recor | REL-13 Deployment instructions verifiedMetThe instructions o | REL-14 Source version and release artifacts recordedMetCOFFE | REL-15 Target scope covers all stagesMetEvery stage is in th
+RELEASED COFFEE-R1 201fa5ddf5fd package 1177764 bytes sha256 2eeac23a11b54e94
+DONE

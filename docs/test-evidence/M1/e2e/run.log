@@ -1,0 +1,11 @@
+STEP redirected to setup -> http://localhost:8080/setup
+STEP admin created, on sign-in -> http://localhost:8080/login
+ALERT Invalid username or password.
+STEP after sign-in -> http://localhost:8080/mfa/enrol
+RECOVERY CODES 10
+STEP home -> http://localhost:8080/
+STEP signed out -> http://localhost:8080/login
+ME AFTER LOGOUT 401
+STEP mfa verify -> http://localhost:8080/mfa/verify
+STEP home via recovery code -> http://localhost:8080/
+COOKIES AISEP_ADMIN httpOnly=true sameSite=Strict; XSRF-TOKEN httpOnly=false sameSite=Lax; AISEP_SESSION httpOnly=true sameSite=Lax

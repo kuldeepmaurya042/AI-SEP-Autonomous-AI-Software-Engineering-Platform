@@ -1,0 +1,21 @@
+login 200 b'{"state":"PASSWORD_CHANGE_REQUIRED","user":{"id":"01a20681-4eae-7f0b-816b-3dc624fdbffb","username":"zaptarget","displayName":"ZAP target","role":"USER","mfaEnabled":false}}'
+change 200
+login 200 b'{"state":"FULL","user":{"id":"01a20681-4eae-7f0b-816b-3dc624fdbffb","username":"zaptarget","displayName":"ZAP target","role":"USER","mfaEnabled":false}}'
+projects body: b'{"items":[],"page":0,"size":20,"total":0}'
+transfers: b'[]'
+400s: ['/api/v1/users/directory']
+GET operations probed: 125
+status counts: {200: 12, 400: 1, 403: 31, 404: 81}
+2xx answers:
+   200 /api/v1/auth/me 
+   200 /api/v1/auth/password/reset-available 
+   200 /api/v1/dashboard/me 
+   200 /api/v1/me/access 
+   200 /api/v1/notifications 
+   200 /api/v1/notifications/preferences 
+   200 /api/v1/notifications/unread-count 
+   200 /api/v1/ownership-transfers/incoming   <-- CHECK
+   200 /api/v1/projects 
+   200 /api/v1/setup/status   <-- CHECK
+   200 /api/v1/system/about 
+   200 /api/v1/system/info 

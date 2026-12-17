@@ -1,0 +1,13 @@
+playwright/node/
+playwright/node_modules/
+playwright/ms-playwright/
+playwright/browsers.txt
+k6/k6
+parse/lib/
+zap/ZAP_*/
+trivy/trivy
+trivy/trivy-cache/
+depcheck/dependency-check/
+depcheck/data/
+render/plantuml.jar
+render/mmdc/

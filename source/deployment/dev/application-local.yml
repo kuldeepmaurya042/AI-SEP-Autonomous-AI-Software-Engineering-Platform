@@ -1,0 +1,37 @@
+# AI-SEP — configuration for running from source on a developer workstation (Windows, macOS or Linux).
+# NOT for production: plain HTTP, cookies without the Secure flag, no execution host.
+# Production uses deployment/application.yml as described in the Installation Guide.
+#
+# Start (from the "source" folder, after `mvn -DskipTests package`):
+#   java -jar target/ai-sep.jar --spring.config.location=file:deployment/dev/application-local.yml
+# or in the IDE: main class com.aisep.AisepApplication, program argument
+#   --spring.config.location=file:deployment/dev/application-local.yml
+# with these environment variables (never put their values in this file):
+#   AISEP_DB_PASSWORD        password of aisep_app       (from create-local-db.sql)
+#   AISEP_DB_OWNER_PASSWORD  password of aisep_owner     (from create-local-db.sql)
+#   AISEP_MASTER_KEYS        v1:<32 random bytes, base64>, e.g. from: openssl rand -base64 32
+# Optional: AISEP_ANTHROPIC_API_KEY (cloud AI), AISEP_SMTP_PASSWORD.
+
+server:
+  port: 8080                      # plain HTTP on this machine only
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aisep
+    username: aisep_app           # password: AISEP_DB_PASSWORD
+  flyway:
+    user: aisep_owner             # password: AISEP_DB_OWNER_PASSWORD
+
+aisep:
+  storage:
+    root: ./local-data/storage    # created on first start; relative to the working directory
+  security:
+    public-base-url: http://localhost:8080
+    secure-cookies: false         # required for plain HTTP; never false in production
+  execution:
+    # Builds, tests, scans and document parsing/rendering need a Linux execution host prepared with
+    # deployment/execution-host/setup.sh. Without one AI-SEP starts and reports the host as
+    # unavailable; that work then waits in the queue.
+    docker-host: tcp://localhost:2376
+    tls-verify: true
+    # tls-cert-path: C:/aisep/exec-tls   # ca.pem, cert.pem, key.pem from setup.sh

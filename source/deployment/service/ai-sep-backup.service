@@ -1,0 +1,16 @@
+[Unit]
+Description=AI-SEP scheduled backup (database, storage, configuration)
+Documentation=file:/opt/ai-sep/docs/backup-and-recovery.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Number of unlabelled backups kept; override with: systemctl edit ai-sep-backup.service
+Environment=AISEP_BACKUP_KEEP=7
+ExecStart=/opt/ai-sep/deployment/backup.sh
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true

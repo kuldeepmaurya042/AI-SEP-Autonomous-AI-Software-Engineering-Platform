@@ -1,0 +1,107 @@
+
+=== Hosts: db1 and db2 (PostgreSQL servers), app1 (application server)
+
+=== db1: PostgreSQL 18 with TLS for the application server and WAL archiving (Backup and Recovery Manual 3)
+psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+on
+on
+replica
+
+=== app1: install AI-SEP-0.1.0-SNAPSHOT.tar.gz with the database on db1 (Installation Guide 3, 4: database on another host)
+openjdk version "25.0.5.1" 2026-11-17
+AI-SEP-0.1.0-SNAPSHOT.tar.gz: OK
+  5. Start:  sudo /opt/ai-sep/deployment/start.sh
+  6. Create the first administrator at <public-base-url>/setup with the token in
+       /var/lib/ai-sep/storage/bootstrap/token
+35:    url: jdbc:postgresql://db1:5432/aisep?sslmode=verify-full&sslrootcert=/etc/ai-sep/tls/db-ca.crt   # REQUIRED: PostgreSQL 18 database "aisep"
+76:    docker-host: tcp://172.30.0.1:2377      # REQUIRED
+2026-11-20T10:56:13Z AI-SEP is ready: https://127.0.0.1:8443/actuator/health/readiness
+2026-11-20T10:56:13Z No administrator yet: open <public-base-url>/setup with the token in /var/lib/ai-sep/storage/bootstrap/token
+aisep_app|t|172.30.0.10
+aisep_app|t|172.30.0.10
+aisep_app|t|172.30.0.10
+
+=== Seed over HTTPS on the old version
+SEED administrator created with two-step verification over HTTPS
+SEED execution host {"available":true,"registeredImages":1,"egressProxyRegistered":false,"allowlist":[]}
+SEED projects COFFEE (1 files), TEAHOU (1 files)
+DONE seed
+
+=== Schema version on the old package: 202611131000
+
+=== db1: base backup for point-in-time recovery
+total 4724
+-rw------- 1 postgres postgres  254493 Nov 20 10:56 backup_manifest
+-rw------- 1 postgres postgres 4575460 Nov 20 10:56 base.tar.gz
+
+=== Upgrade app1 to AI-SEP-0.1.0-SNAPSHOT.tar.gz with install.sh --upgrade (Installation Guide 8)
+AI-SEP-0.1.0-SNAPSHOT.tar.gz: OK
+2026-11-20T10:57:01Z Copying storage /var/lib/ai-sep/storage
+2026-11-20T10:57:01Z Backup complete: /var/backups/ai-sep/ai-sep-20261120T105701Z-pre-upgrade-0.1.0-SNAPSHOT (81M, 8 storage files, 0s)
+/var/backups/ai-sep/ai-sep-20261120T105701Z-pre-upgrade-0.1.0-SNAPSHOT
+2026-11-20T10:57:02Z Installed and enabled ai-sep.service
+2026-11-20T10:57:02Z Enabled the daily backup timer ai-sep-backup.timer (02:15 host time; change with systemctl edit ai-sep-backup.timer)
+2026-11-20T10:57:02Z Starting ai-sep.service (version 0.1.0-SNAPSHOT)
+2026-11-20T10:57:15Z AI-SEP is ready: https://127.0.0.1:8443/actuator/health/readiness
+2026-11-20T10:57:15Z Upgrade to 0.1.0-SNAPSHOT complete
+/var/backups/ai-sep/ai-sep-20261120T105701Z-pre-upgrade-0.1.0-SNAPSHOT
+{"product":"AI-SEP","version":"0.1.0-SNAPSHOT"}
+=== Schema version after the upgrade: 202611181000 (was 202611131000); failed migrations: 0
+
+=== Verify the seeded data on the upgraded system
+VERIFY signed in with the original password and TOTP secret
+VERIFY COFFEE: present, 1 file(s) identical (SHA-256)
+VERIFY TEAHOU: present, 1 file(s) identical (SHA-256)
+VERIFY audit chain intact (16 records)
+VERIFY execution host {"available":true,"registeredImages":1,"egressProxyRegistered":false,"allowlist":[]}
+DONE verify
+
+=== Point-in-time recovery: marker before T, T, marker after T
+CREATE TABLE
+before
+INSERT 0 1
+NOTICE:  relation "pitr_marker" already exists, skipping
+CREATE TABLE
+after
+INSERT 0 1
+0/4000128
+000000010000000000000002.00000028.backup
+000000010000000000000003
+000000010000000000000004
+
+=== Recovery target T = 2026-11-20 10:57:21.703781+00; restore the base backup and the WAL archive on the clean server db2
+before
+
+=== Markers after recovery to T: before
+
+=== Recovered database on db2: 1 users, 2 projects, 17 audit records
+
+=== audit-archive.sh on the live system (DATA-09)
+2026-11-20T10:57:38Z Audit records 1..17 (17 records, 2026-11-20T10:56:15.560350Z .. 2026-11-20T10:57:18.409013Z) are older than 2026-11-21T00:00:00Z
+2026-11-20T10:57:38Z Archived 17 audit records to /var/backups/ai-sep/audit-archives/audit-1-17-20261120T105738Z and removed them from the database
+2026-11-20T10:57:38Z Keep /var/backups/ai-sep/audit-archives/audit-1-17-20261120T105738Z in long-term storage; then run Administration > Audit > Verify hash chain
+/var/backups/ai-sep/audit-archives/audit-1-17-20261120T105738Z
+ai-sep-20261120T105701Z-pre-upgrade-0.1.0-SNAPSHOT
+audit-archives
+format=ai-sep-audit-archive/1
+application_version=0.1.0-SNAPSHOT
+database=aisep
+cutoff=2026-11-21T00:00:00Z
+first_seq=1
+last_seq=17
+records=17
+oldest_at=2026-11-20T10:56:15.560350Z
+newest_at=2026-11-20T10:57:18.409013Z
+last_hash=fc4d4dd97f09b652efc58745745fc4e734389b7a6e2f2d3432f21812432cc114
+archive_sha256=2c78e2269f7d57581200419689e372bd413c414fa17a3a580e1330587c406e73
+created_at=20261120T105738Z
+created_on=app1
+audit.csv: OK
+MANIFEST: OK
+CHAIN intact after archiving (1 records checked)
+DONE chain
+2 records remain; anchor at seq 17
+
+=== OPS DRILL PASSED
+EXIT 0

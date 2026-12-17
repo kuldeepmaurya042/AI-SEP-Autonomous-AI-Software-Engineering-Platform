@@ -1,0 +1,18 @@
+env:
+  contexts:
+    - name: aisep
+      urls: ["https://172.30.0.11:8443/"]
+      includePaths: ["https://172\\.30\\.0\\.11:8443/.*"]
+      excludePaths: [".*/events/stream.*"]
+  parameters: {failOnError: false, progressToStdout: true}
+jobs:
+  - type: spider
+    parameters: {maxDuration: 3}
+  - type: passiveScan-wait
+    parameters: {maxDuration: 5}
+  - type: activeScan
+    parameters: {maxRuleDurationInMins: 2, maxScanDurationInMins: 20}
+  - type: report
+    parameters: {template: traditional-json, reportDir: /zap/out, reportFile: baseline.json}
+  - type: report
+    parameters: {template: traditional-md, reportDir: /zap/out, reportFile: baseline.md}

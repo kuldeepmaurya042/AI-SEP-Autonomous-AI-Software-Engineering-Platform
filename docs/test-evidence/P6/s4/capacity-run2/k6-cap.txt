@@ -1,0 +1,56 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.999' rate=100.00%
+
+    http_req_duration{kind:read}
+    ✓ 'p(95)<=300' p(95)=78.37ms
+    ✓ 'p(99)<=1000' p(99)=156.7ms
+
+    http_req_duration{kind:write}
+    ✓ 'p(95)<=300' p(95)=84.22ms
+    ✓ 'p(99)<=1000' p(99)=149.02ms
+
+    http_req_failed{kind:read}
+    ✓ 'rate<0.001' rate=0.00%
+
+    http_req_failed{kind:write}
+    ✓ 'rate<0.001' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1330887 369.46571/s
+    checks_succeeded...: 100.00% 1330887 out of 1330887
+    checks_failed......: 0.00%   0 out of 1330887
+
+    ✓ signed in
+    ✓ read ok
+    ✓ preferences saved or stale
+    ✓ project saved or stale
+
+    HTTP
+    http_req_duration..............: avg=24.49ms med=13.45ms p(90)=54.6ms  p(95)=79.51ms p(99)=156.08ms max=7.04s  count=1569708
+      { expected_response:true }...: avg=24.48ms med=13.45ms p(90)=54.59ms p(95)=79.48ms p(99)=155.89ms max=7.04s  count=1569608
+      { kind:read }................: avg=23.87ms med=13.1ms  p(90)=53.38ms p(95)=78.37ms p(99)=156.7ms  max=5.19s  count=1330787
+      { kind:write }...............: avg=26.42ms med=15.48ms p(90)=60.51ms p(95)=84.22ms p(99)=149.02ms max=1.69s  count=238721 
+    http_req_failed................: 0.00%   100 out of 1569708
+      { kind:read }................: 0.00%   0 out of 1330787
+      { kind:write }...............: 0.00%   0 out of 238721
+    http_reqs......................: 1569708 435.76448/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.24s   med=2.18s   p(90)=2.44s   p(95)=2.55s   p(99)=2.92s    max=13.93s count=160401 
+    iterations.....................: 160401  44.528701/s
+    vus............................: 21      min=21             max=100
+    vus_max........................: 100     min=100            max=100
+
+    NETWORK
+    data_received..................: 4.0 GB  1.1 MB/s
+    data_sent......................: 554 MB  154 kB/s
+
+
+
+k6 exit 0

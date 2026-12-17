@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Renders one diagram source to PNG and SVG: render-diagram <PLANTUML|MERMAID> <source file> <output base>
+set -euo pipefail
+format="$1"; src="$2"; out="$3"
+case "$format" in
+  PLANTUML)
+    dir="$(mktemp -d)"; cp "$src" "$dir/diagram.puml"
+    java -Djava.awt.headless=true -jar /opt/plantuml/plantuml.jar -tpng -o "$dir" "$dir/diagram.puml"
+    java -Djava.awt.headless=true -jar /opt/plantuml/plantuml.jar -tsvg -o "$dir" "$dir/diagram.puml"
+    cp "$dir/diagram.png" "$out.png"; cp "$dir/diagram.svg" "$out.svg" ;;
+  MERMAID)
+    chrome="$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"
+    printf '{"executablePath":"%s","args":["--no-sandbox","--disable-gpu"]}' "$chrome" > /tmp/puppeteer.json
+    node /opt/mmdc/node_modules/@mermaid-js/mermaid-cli/src/cli.js -p /tmp/puppeteer.json -i "$src" -o "$out.png" -b white
+    node /opt/mmdc/node_modules/@mermaid-js/mermaid-cli/src/cli.js -p /tmp/puppeteer.json -i "$src" -o "$out.svg" ;;
+  *) echo "unknown diagram format $format" >&2; exit 2 ;;
+esac

@@ -1,0 +1,4 @@
+2026-11-18T03:39:15.286Z PERF-02 {"firstContentfulPaintMs":[644,692,596,604,644],"navigationMs":[200,172,169,168,195],"fcpMax":692,"navMax":200}
+2026-11-18T03:41:37.339Z PERF-04 {"builds":12,"statuses":["SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED","SUCCEEDED"],"waited":8,"dispatchMs":[114,22,13,9,11,9,9,19],"p95":114}
+2026-11-18T03:41:38.411Z PERF-03 {"events":6,"p95Ms":107,"maxMs":107}
+2026-11-18T03:41:40.731Z PERF-05 {"bytes":52427776,"runs":[{"ms":708,"status":201,"parse":"PENDING"},{"ms":648,"status":201,"parse":"PENDING"},{"ms":783,"status":201,"parse":"PENDING"}],"maxMs":783}

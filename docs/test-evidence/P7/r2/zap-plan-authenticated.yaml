@@ -1,0 +1,96 @@
+{
+ "env": {
+  "contexts": [
+   {
+    "name": "aisep-api",
+    "urls": [
+     "https://172.30.0.11:8443/api/v1/"
+    ],
+    "includePaths": [
+     "https://172\\.30\\.0\\.11:8443/api/.*"
+    ],
+    "excludePaths": [
+     ".*/auth/(logout|password.*|mfa.*|login).*",
+     ".*/events/stream.*",
+     ".*/stream$",
+     ".*/live.*"
+    ]
+   }
+  ],
+  "parameters": {
+   "failOnError": false,
+   "progressToStdout": true
+  }
+ },
+ "jobs": [
+  {
+   "type": "replacer",
+   "parameters": {
+    "deleteAllRules": true
+   },
+   "rules": [
+    {
+     "description": "session cookies",
+     "url": ".*",
+     "matchType": "req_header",
+     "matchString": "Cookie",
+     "matchRegex": false,
+     "replacementString": "<read from the session at run time; not stored>"
+    },
+    {
+     "description": "csrf",
+     "url": ".*",
+     "matchType": "req_header",
+     "matchString": "X-XSRF-TOKEN",
+     "matchRegex": false,
+     "replacementString": "<read from the session at run time; not stored>"
+    }
+   ]
+  },
+  {
+   "type": "openapi",
+   "parameters": {
+    "apiFile": "/zap/openapi-ids.json",
+    "targetUrl": "https://172.30.0.11:8443/",
+    "context": "aisep-api"
+   }
+  },
+  {
+   "type": "passiveScan-wait",
+   "parameters": {
+    "maxDuration": 10
+   }
+  },
+  {
+   "type": "activeScan",
+   "parameters": {
+    "context": "aisep-api",
+    "maxRuleDurationInMins": 3,
+    "maxScanDurationInMins": 90,
+    "threadPerHost": 4
+   }
+  },
+  {
+   "type": "passiveScan-wait",
+   "parameters": {
+    "maxDuration": 10
+   }
+  },
+  {
+   "type": "report",
+   "parameters": {
+    "template": "traditional-json",
+    "reportDir": "/zap/out",
+    "reportFile": "auth-admin-ids.json"
+   }
+  },
+  {
+   "type": "report",
+   "parameters": {
+    "template": "traditional-md",
+    "reportDir": "/zap/out",
+    "reportFile": "auth-admin-ids.md"
+   }
+  }
+ ]
+}

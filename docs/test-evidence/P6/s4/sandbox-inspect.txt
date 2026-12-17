@@ -1,0 +1,5 @@
+image=sha256:98c8564753122d4557b68c7edd6cbd9d64e439befd5bec027c91f239aa928ad5 user=10001:10001 nanoCpus=2000000000 memory=2147483648 pids=512 readonly=true capDrop=[ALL] secOpt=[no-new-privileges:true] network=aisep-run-01a1ecc3-7455-71c9-a6a6-3fcc68a4a2a4 privileged=false labels={"aisep.correlation-id":"8ba54846-d59c-4e53-a307-65721c10ec0e","aisep.expires":"1794976594","aisep.managed":"true","aisep.project":"01a1e2ec-451a-72be-8c9d-58437c8ba6ba","aisep.run":"01a1ecc3-7455-71c9-a6a6-3fcc68a4a2a4"}
+cpu.cfs_quota_us=200000
+cpu.cfs_period_us=100000
+memory.limit_in_bytes=2147483648
+pids.max=512

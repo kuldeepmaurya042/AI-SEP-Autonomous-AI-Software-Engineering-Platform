@@ -1,0 +1,8 @@
+AI-SEP — Autonomous AI Software Engineering Platform
+Copyright 2026 Kuldeep Maurya
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party software under their own licences; the build generates the list
+(THIRD-PARTY-LICENSES.md, shipped in the release package under LICENSES/ and shown on the
+About page of a running installation).

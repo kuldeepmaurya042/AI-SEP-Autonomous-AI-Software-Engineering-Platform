@@ -1,0 +1,10 @@
+STEP signed in
+IMPORT 201
+STEP project ready
+STEP scope confirmed
+SCAN TRIVY_SECRET INGESTED {"ran":true,"notes":[],"closed":[],"commit":"22d8f2fd2f213038c2f71d9362c9c32d6aaee2ad","report":{"name":"reports/trivy.json","sha256":"625fdf27c7bd6fea110f1803a1c4ff52598eed0e2bf263f5b170c53f85d7c40c"},"created":["SF-0001"],"exitCode":0,"findings":1,"reopened":[],"seenAgain":[],"runOutcome":"EXITED"
+SCAN ZAP_BASELINE INGESTED {"ran":true,"notes":[],"closed":[],"commit":"22d8f2fd2f213038c2f71d9362c9c32d6aaee2ad","report":{"name":"reports/zap-report.json","sha256":"7f1a7595b4e4867d0b728c95a906718eb73963780860eccb1115873125375666"},"created":["SF-0002","SF-0003","SF-0004","SF-0005"],"exitCode":0,"findings":4,"reopened":[],"
+FINDINGS SF-0001Secret in source: GitHub Personal Access Token (config.ini)criticalNewtrivy secret | SF-0002Content Security Policy (CSP) Header Not SetmediumNewzap baseline | SF-0003Missing Anti-clickjacking HeadermediumNewzap baseline | SF-0004X-Content-Type-Options Header MissinglowNewzap baseline | SF-0005Content-Type Header MissinginformationalNewzap baseline
+TOOLS zap baselineyesran4 findings on test environment env/web.yaml (http://web:8080) | zap activenonot runNot in the confirmed scope. | trivy fsnonot runNot in the confirmed scope. | trivy configyesnot runNo scan was run. | trivy secretyesran1 findings on source snapshot | trivy imagenonot runNot in the confirmed scope. | dependency checknonot runNot in the confirmed scope. | sonarqubenonot runNot in the confirmed scope.
+REPORT # Security Assessment Report — Coffee security /  / Generated 2026-11-11T04:09:56.220099170Z. Recorded scans, their tool reports and the findings normalized from them; nothing is inferred. /  / ## Scope /  / Version 1, confirmed 2026-11-11T04:09:33.548622Z; window 2026-11-11T04:09:00Z – 2026-11-18T04:09:00Z. /  / Authorization: The project Owner authorizes scans of the project sandbox for this smoke test. /  / Targets: / - source snapshot
+DONE

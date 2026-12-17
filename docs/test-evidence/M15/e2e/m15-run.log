@@ -1,0 +1,17 @@
+STEP signed in
+IMPORT 201
+STEP project ready
+DOCUMENTS COFFEE-DR-001 v1 COMPLETE gaps=0 | COFFEE-PSR-001 v1 REVIEW_REQUIRED gaps=4 | COFFEE-RTM-001 v1 COMPLETE gaps=0 | COFFEE-SDD-001 v1 INCOMPLETE gaps=13 | COFFEE-SRS-001 v1 COMPLETE gaps=0
+STEP generated
+SDD GAPS 2 System context: The Architect has not delivered the system context yet. | 3 Architecture overview: The Architect has not delivered the architecture overview (containers) yet. | 4 Component design: The Architect has not delivered the component design yet. | 4 Component design: The Architect has not delivered the module and package structure yet.
+SRS COFFEE-SRS-001 v2 COMPLETE gaps=0
+SRS FILES CSV:COFFEE-SRS-001-v2.csv:758 | DOCX:COFFEE-SRS-001-v2.docx:39912 | HTML:COFFEE-SRS-001-v2.html:8673 | MARKDOWN:COFFEE-SRS-001-v2.md:4660 | PDF:COFFEE-SRS-001-v2.pdf:129476 | TEXT:COFFEE-SRS-001-v2.txt:4125 | XLSX:COFFEE-SRS-001-v2.xlsx:10021
+PDF %PDF-
+STEP submitted
+SRS APPROVED
+STEP approved
+COVERAGE 6 requirements0 designed0 with tasks0 with commits0 tested0 all passing6 documented17 links
+LINKS DEFECT DEF-0001CONCERNSREQUIREMENT FR-002Derived | DOCUMENT_VERSION COFFEE-DR-001 v1BUILT_ON (Baseline)BASELINE 1Derived | DOCUMENT_VERSION COFFEE-DR-001 v1BUILT_AT (Commit)COMMIT 8fbcbba9ffdc027f230595b2354ec37ec4e5cbb4Derived | DOCUMENT_VERSION COFFEE-PSR-001 v1BUILT_ON (Baseline)BASELINE 1Derived | DOCUMENT_VERSION COFFEE-PSR-001 v1BUILT_AT (Commit)COMMIT 8fbcbba9ffdc027f230595b2354ec37ec4e5cbb4Derived | DOCUMENT_VERSION COFFEE-RTM-001 v1BUILT_ON (Baseline)BASELINE 1Derived | DOCUMENT_VERSION COFFEE-RTM-001 v1BUILT_AT (Commit)COMMIT 8fbcbba9ffdc027f230595b2354ec37ec4e5cbb4Derived | DOCUMENT
+RTM CSV "Requirement","Type","Text","Design","Tasks","Commits","Test cases","Latest results","Defects","Findings","Documents" / "CON-001","Constraint","The shop runs on PostgreSQL.","","","","","","","","COFFEE-DR-001 v1 Defect Report; COFFEE-PSR-001 v1 Project Status Report; COFFEE-RTM-001 v1 Requirements Traceability Matrix; COFFEE-SDD-001 v1 Software Design Description; COFFEE-SRS-001 v2 Software Requi
+STEP traceability
+DONE

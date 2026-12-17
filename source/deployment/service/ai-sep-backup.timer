@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily AI-SEP backup (RPO 24 h, NFR-REC-01)
+Documentation=file:/opt/ai-sep/docs/backup-and-recovery.md
+
+[Timer]
+# Change the time with: systemctl edit ai-sep-backup.timer
+OnCalendar=*-*-* 02:15:00
+RandomizedDelaySec=15min
+# A run missed while the host was off happens at the next boot.
+Persistent=true
+Unit=ai-sep-backup.service
+
+[Install]
+WantedBy=timers.target

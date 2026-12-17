@@ -1,0 +1,13 @@
+
+ RUN  v5.0.5 /workspace/ai-sep/source/frontend
+
+
+ Test Files  14 passed (14)
+      Tests  51 passed (51)
+   Start at  08:52:06
+   Duration  46.06s (tests 50%, import 27%, environment 19%, setup 3%, transform 1%)
+
+     Import  74 modules were evaluated 581 times · 11.82s total, 27% of tracked time
+             ~10.31s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

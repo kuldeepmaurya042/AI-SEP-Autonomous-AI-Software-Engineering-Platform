@@ -1,0 +1,37 @@
+[(${doc.fields.title})]
+[(${doc.fields.documentNumber})]  version [(${doc.fields.version})]  status [(${doc.fields.status})]
+Owner role: [(${doc.fields.ownerRole})]   Date: [(${doc.fields.date})]
+Project: [(${doc.fields.projectName})] ([(${doc.fields.projectKey})])   Baseline: [(${doc.fields.baseline})]   Commit: [(${doc.fields.commit})]
+
+REVISION HISTORY
+[# th:each="r : ${doc.revisions}"]  v[(${r.version})]  [(${r.date})]  [(${r.status})]  [(${r.note})]
+[/]
+CONTENTS
+[# th:each="s : ${doc.sections}"]  [(${s.heading})]
+[/]
+[# th:each="s : ${doc.sections}"]
+[(${s.heading})]
+[# th:each="b : ${s.blocks}"][# th:switch="${b.kind}"][# th:case="'NORMAL'"]
+[(${b.text})]
+[/][# th:case="'HEADING'"]
+[(${b.text})]
+[/][# th:case="'BULLET'"]  * [(${b.text})]
+[/][# th:case="'CODE'"]
+[(${fmt.indent(b.text)})]
+[/][# th:case="'TABLE'"]
+Table [(${b.number})]: [(${b.title})]
+[(${fmt.row(b.columns)})]
+[# th:each="row : ${b.rows}"][(${fmt.row(row)})]
+[/][/][# th:case="'FIGURE'"]
+Figure [(${b.number})]: [(${b.title})] (image [(${b.file})].png; [(${b.format})] source follows)
+[(${fmt.indent(b.source)})]
+[/][# th:case="'UNAVAILABLE'"]
+EVIDENCE NOT AVAILABLE - [(${b.reason})] ([(${b.title})])
+[/][# th:case="'PROSE'"][# th:each="p : ${b.paragraphs}"]
+[(${p.text})]
+[/]
+([(${b.note})])
+[/][/][/][/]
+REFERENCES
+[# th:each="r : ${doc.references}"]  [[(${r.id})]] [(${r.title})] - dataset [(${r.dataset})], version [(${r.version})]
+[/]

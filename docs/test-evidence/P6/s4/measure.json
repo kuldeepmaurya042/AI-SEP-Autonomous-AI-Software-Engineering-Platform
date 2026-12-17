@@ -1,0 +1,75 @@
+{
+ "perf02": {
+  "firstContentfulPaintMs": [
+   644,
+   692,
+   596,
+   604,
+   644
+  ],
+  "navigationMs": [
+   200,
+   172,
+   169,
+   168,
+   195
+  ],
+  "fcpMax": 692,
+  "navMax": 200
+ },
+ "perf04": {
+  "builds": 12,
+  "statuses": [
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED",
+   "SUCCEEDED"
+  ],
+  "waited": 8,
+  "dispatchMs": [
+   114,
+   22,
+   13,
+   9,
+   11,
+   9,
+   9,
+   19
+  ],
+  "p95": 114
+ },
+ "perf03": {
+  "events": 6,
+  "p95Ms": 107,
+  "maxMs": 107
+ },
+ "perf05": {
+  "bytes": 52427776,
+  "runs": [
+   {
+    "ms": 708,
+    "status": 201,
+    "parse": "PENDING"
+   },
+   {
+    "ms": 648,
+    "status": 201,
+    "parse": "PENDING"
+   },
+   {
+    "ms": 783,
+    "status": 201,
+    "parse": "PENDING"
+   }
+  ],
+  "maxMs": 783
+ }
+}

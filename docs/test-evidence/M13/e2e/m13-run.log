@@ -1,0 +1,13 @@
+STEP signed in
+IMPORT 201
+STEP project ready
+STEP raised
+LIST DEF-0001TC-0001 fails: Cart total with two coffeeshighNewtest execution11/10/2026, 1:09:08 PM
+LINKS execution01a1c465-7d06-79e7-bc61-dedb490138bbFAIL HUMAN-EXECUTED 2026-11-10T07:39:07.910657Z | requirementFR-002 | test caseTC-0001Cart total with two coffees
+STEP fixed 99ff4da3c06c6622d47dbf7ad61dd6def0aa0eac
+BUILD 01a1c465-8939-70c0-b4ca-915edb34fd2e {"kind":"BUILD","outcome":"EXITED","exitCode":0}
+STEP retest
+HISTORY 11/10/2026, 1:09:08 PMNewSmoke AdminRaised | 11/10/2026, 1:09:10 PMNew → AssignedSmoke Admin | 11/10/2026, 1:09:10 PMAssigned → In progressSmoke Admin | 11/10/2026, 1:09:10 PMIn progress → FixedSmoke Admin | 11/10/2026, 1:09:11 PMFixed → Ready for retestPlatformBuild run 01a1c465-8939-70c0-b4ca-915edb34fd2e succeeded on 99ff4da3c06c6622d47dbf7ad61dd6def0aa0eac, which contains the fix commit | 11/10/2026, 1:09:14 PMReady for retest → ClosedSmoke Admin
+CSV "Key","Title","Severity","Status","Source","Assignee","Requirements","Test cases","Fix commit","Steps to reproduce","Expected","Actual","Environment","Created","Updated" / "DEF-0001","TC-0001 fails: Cart total with two coffees","HIGH","CLOSED","TEST_EXECUTION","admin","FR-002","TC-0001","99ff4da3c06c6622d47dbf7ad61dd6def0aa0eac","1. Add two coffees
+2. Read the total","Total is 7.00","Total is 7.50
+DONE

@@ -1,0 +1,10 @@
+STEP admin users list -> http://localhost:8080/admin/users
+TEMP PASSWORD LENGTH 20
+STEP user forced password change -> http://localhost:8080/password/change
+USER SEES CAPABILITY true
+USER HAS ADMIN MENU 0
+USER GET /admin/users 403
+CAPABILITY GONE FOR USER true
+USER /auth/me AFTER DEACTIVATION 401
+STEP user sent to sign-in -> http://localhost:8080/login
+SELF-DEACTIVATION This is the last active administrator. Make another user an administrator first.

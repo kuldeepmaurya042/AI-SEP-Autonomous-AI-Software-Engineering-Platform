@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs a ZAP automation-framework plan headless and offline (no update checks, no telemetry). When the
+# run has the egress proxy (an authorized external target), ZAP is told to use it.
+set -euo pipefail
+plan="$1"
+home="${ZAP_HOME_DIR:-/workspace/work/zap-home}"
+mkdir -p "$home"
+extra=()
+if [ -n "${HTTP_PROXY:-}" ]; then
+  hp="${HTTP_PROXY#http://}"; hp="${hp%/}"
+  extra+=(-config network.connection.httpProxy.enabled=true -config "network.connection.httpProxy.host=${hp%:*}"
+          -config "network.connection.httpProxy.port=${hp##*:}")
+fi
+exec java -Xmx"${ZAP_XMX:-1g}" -jar /opt/zap/zap.jar -cmd -silent -dir "$home" -config start.checkForUpdates=false \
+  "${extra[@]}" -autorun "$plan"

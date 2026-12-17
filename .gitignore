@@ -1,0 +1,15 @@
+# Build output
+source/target/
+source/frontend/node_modules/
+source/frontend/dist/
+# Local secrets and environment files
+*.env
+secrets.env
+# IDE
+.idea/
+.vscode/
+*.iml
+release/*.bundle
+source/deployment/images/parse/lib/
+# Local development data (deployment/dev/application-local.yml)
+source/local-data/

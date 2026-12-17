@@ -1,0 +1,1 @@
+NOT RUN: aisep/trivy:1 has no vulnerability database; rebuild it with TRIVY_CACHE_DIR (trivy/prepare.sh).
